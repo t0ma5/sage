@@ -326,7 +326,7 @@ function saveSettingsSoon() {
             recipientsFile: recipientsFile.value,
             identities: identities.value,
             armor: armor.checked,
-            postQuantum: pq.checked,
+            classicKeys: !pq.checked,
         } as any).catch(err => {
             if (!settingsErrorShown) {
                 settingsErrorShown = true;
@@ -618,6 +618,9 @@ $("keygen").onclick = async () => {
                 : "Its public key was added to 'Encrypt to'.",
             "",
             "Keep the identity file secret and backed up: without it, files encrypted to its public key can't be decrypted.",
+            ...(isPQ(kp.publicKey) ? [] : ["",
+                "This is a classic key, NOT post-quantum: a future quantum computer could decrypt files encrypted to it. " +
+                "Switch Post-quantum back on for keys that protect anything long-term."]),
         ].join("\n"));
         saveSettingsSoon();
         refresh();
@@ -650,7 +653,7 @@ document.querySelectorAll<HTMLAnchorElement>("a[data-url]").forEach(a => {
     recipientsFile.value = st.recipientsFile ?? "";
     identities.value = st.identities ? st.identities + "\n" : "";
     armor.checked = st.armor;
-    pq.checked = st.postQuantum;
+    pq.checked = !st.classicKeys; // post-quantum unless switched off (as age-keygen v1.4.0)
     if (st.notice) {
         standingNotice = st.notice;
         setNotes(st.notice, true, true);

@@ -13,7 +13,7 @@
 
 # sage
 
-sage (Simple GUI for age) is a small and portable Windows app for encrypting and decrypting files with [age](https://age-encryption.org/), a secure encryption tool and Go library.
+sage (Simple GUI for age) is a small and portable Windows tool for encrypting and decrypting files with [age](https://age-encryption.org/), a secure encryption tool and Go library.
 
 - **Portable: one exe, nothing to install.** Copy `sage.exe` anywhere (a USB stick works) and run it. The official age library ([filippo.io/age](https://github.com/FiloSottile/age)) is built in, so sage doesn't call `age.exe` and needs no plugins.
 - **For Windows 10 and 11, x64 (amd64) and ARM64.** Download the zip for your PC from [Releases](https://github.com/t0ma5/sage/releases).
@@ -48,7 +48,11 @@ For files protected with a passphrase (`age -p`). Encrypting asks for it twice; 
 
 - **Encrypt to:** public keys, one per line: age keys (`age1...`), post-quantum age keys (`age1pq1...`), tagged keys, or SSH keys (`ssh-ed25519 ...`, `ssh-rsa ...`). `#` starts a comment. And/or a recipients file. Everyone listed can decrypt the file.
 - **Decrypt with:** identity (secret key) files, one path per line: age identity files or unencrypted SSH private keys.
-- **Generate new key pair** writes a new identity file (classic or **post-quantum**) to a folder you choose, as `age-key.txt` or `age-key (1).txt`, and adds it to the boxes. Keep that file secret and backed up: without it, files encrypted to its public key can't be decrypted.
+- **Generate new key pair** writes a new identity file to a folder you choose, as `age-key.txt` or `age-key (1).txt`, and adds it to the boxes. It is **post-quantum** by default, as with `age-keygen`; switch **Post-quantum** off only if you need a classic key. Keep that file secret and backed up: without it, files encrypted to its public key can't be decrypted.
+
+**Post-quantum.** Since age v1.4.0, classic keys (`age1...`, SSH keys, `age1tag1...`) are no longer considered safe for files that must stay secret for years: a future quantum computer could decrypt them ([age's explanation](https://age-encryption.org/pq-warning)). sage follows age: it still encrypts and decrypts with classic keys, but warns. Encrypting to a classic key turns the hint amber, and after decrypting, sage names the files that were encrypted to classic keys so you can re-encrypt them with a post-quantum key (`age1pq1...`) or a passphrase. Passphrase files are already post-quantum.
+
+Files encrypted to hardware keys (`age1tag1...`, `age1tagpq1...`) now use age v1.4.0's new tag format: the hardware plugin has to be updated to decrypt them.
 
 Encryption is blocked, with the reason, instead of producing a file someone can't open: a line that isn't a usable key (with its line number), a missing recipients file, a secret key pasted where a public key belongs, an SSH key type age can't encrypt to, or post-quantum and classic keys mixed in one file (age refuses that: the classic key would make the file breakable by a quantum computer).
 

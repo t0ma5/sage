@@ -102,7 +102,7 @@
 <div id="helpDialog" class="modal" role="dialog" aria-modal="true" aria-labelledby="helpTitle" hidden>
     <div class="modal-body">
         <h2 id="helpTitle">Keys</h2>
-        <p><strong>Encrypt:</strong> needs at least one recipient or a recipients file. A recipient is an age public key (<code>age1...</code>, post-quantum <code>age1pq1...</code>) or an SSH public key (<code>ssh-ed25519 ...</code>, <code>ssh-rsa ...</code>). Everyone listed can decrypt the file. Post-quantum and classic keys can't be mixed in one file.</p>
+        <p><strong>Encrypt:</strong> needs at least one recipient or a recipients file. A recipient is an age public key (<code>age1...</code>, post-quantum <code>age1pq1...</code>) or an SSH public key (<code>ssh-ed25519 ...</code>, <code>ssh-rsa ...</code>). Everyone listed can decrypt the file. Post-quantum and classic keys can't be mixed in one file. Prefer post-quantum keys: a future quantum computer could decrypt files encrypted to classic ones, so sage warns about them.</p>
         <p><strong>Decrypt:</strong> needs at least one identity file holding secret keys (<code>AGE-SECRET-KEY-1...</code>) or an SSH private key. Unused ones are ignored.</p>
         <p><strong>Generate new key pair</strong> creates an identity file and adds it here together with its public key. Keep that file secret and backed up: without it, files encrypted to its public key cannot be decrypted.</p>
         <p><strong>Not supported yet:</strong> age plugins, passphrase-protected identity files and passphrase-protected SSH keys.</p>

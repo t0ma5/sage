@@ -46,6 +46,9 @@ html, body {
 ::-webkit-scrollbar-thumb { background: #4a4a4a; border-radius: 5px; border: 2px solid var(--bg); }
 ::-webkit-scrollbar-thumb:hover { background: #5c5c5c; }
 ::-webkit-scrollbar-button { display: none; }
+/* Where a horizontal and a vertical scrollbar meet (a long post-quantum key in a
+   two-line box); WebView2 paints that corner white otherwise. */
+::-webkit-scrollbar-corner, ::-webkit-resizer { background: transparent; }
 
 .ic { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: none; }
 .ic.sm { width: 15px; height: 15px; }

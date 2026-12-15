@@ -16,10 +16,10 @@ permissions:
 # Actions are pinned to commit SHAs (a tag can be moved, a SHA can't), like the age zip.
 
 env:
-  AGE_VERSION: v1.3.2
-  # SHA-256 of age's official age-v1.3.2-windows-amd64.zip (matches GitHub's
+  AGE_VERSION: v1.4.0
+  # SHA-256 of age's official age-v1.4.0-windows-amd64.zip (matches GitHub's
   # published digest). Used only by the interop tests, not shipped.
-  AGE_WINDOWS_AMD64_SHA256: f48d8f8f9ebe903ab5027ed067652f2cc1db94bc206976430133b905dcd8e8c7
+  AGE_WINDOWS_AMD64_SHA256: 127128b0b996b289f83515cf623665c720260cbfbb3546fbf5954e5f50b7b45f
 
 jobs:
   build:
