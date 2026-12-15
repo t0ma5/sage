@@ -1,7 +1,7 @@
 /* Dark theme in the Windows 11 style: flat surfaces, hairline dividers, icon
    buttons. The accent is sage green, the colour of the app icon. */
 :root {
-    --bg: #202020;
+    --bg: #1b1b1b;
     --card: #272727;
     --field: #2d2d2d;
     --row-hover: #2a2a2a;

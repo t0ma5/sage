@@ -46,7 +46,7 @@ func main() {
 		Height:           720,
 		MinWidth:         520,
 		MinHeight:        540,
-		BackgroundColour: application.NewRGB(32, 32, 32), // --bg in style.css, so there's no flash at start
+		BackgroundColour: application.NewRGB(27, 27, 27), // --bg in style.css (#1b1b1b), so there's no flash at start
 		URL:              "/",
 		// Files dropped on elements marked data-file-drop-target arrive here.
 		EnableFileDrop: true,
