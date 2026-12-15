@@ -13,7 +13,7 @@
 
 # sage
 
-sage (Simple GUI for age) is a small and portable Windows tool for encrypting and decrypting files with [age](https://age-encryption.org/), a secure encryption tool and Go library.
+sage (Simple GUI for age) is a small and portable Windows tool for encrypting and decrypting files with [age](https://age-encryption.org/), a secure post-quantum encryption Go library.
 
 - **Portable: one exe, nothing to install.** Copy `sage.exe` anywhere (a USB stick works) and run it. The official age library ([filippo.io/age](https://github.com/FiloSottile/age)) is built in, so sage doesn't call `age.exe` and needs no plugins.
 - **For Windows 10 and 11, x64 (amd64) and ARM64.** Download the zip for your PC from [Releases](https://github.com/t0ma5/sage/releases).
